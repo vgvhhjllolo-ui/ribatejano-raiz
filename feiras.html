@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mercados e Feiras | Distrito de Santarém</title>
+  <meta name="keywords" content="mercados Santarém,feiras Santarém,feiras distrito de Santarém,mercados do Ribatejo,feiras do Ribatejo,Ribatejano Raiz">
+  <meta name="author" content="Ribatejano Raiz">
+  <link rel="canonical" href="file:///Users/luishenriques/Desktop/projeto%20global/feiras.html">
+  <meta name="description" content="Lista completa de mercados e feiras do Distrito de Santarém. Horários, locais e tipos de produtos.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --vermelho-escuro: #6b1e1e;
+      --vermelho: #9b2c2c;
+      --vermelho-medio: #c0392b;
+      --vermelho-claro: #fdf2f2;
+      --creme: #faf7f5;
+      --branco: #ffffff;
+      --cinza: #2d2d2d;
+      --cinza-medio: #555;
+      --cinza-claro: #e8e4e3;
+      --sombra: 0 4px 20px rgba(0,0,0,0.08);
+      --raio: 12px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--creme);
+      color: var(--cinza);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Header */
+    header {
+      background: var(--branco);
+      border-bottom: 1px solid var(--cinza-claro);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: var(--vermelho-escuro);
+    }
+
+    .logo-icon {
+      width: 38px;
+      height: 38px;
+      background: var(--vermelho);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.1rem;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    nav a {
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: var(--cinza-medio);
+      transition: color 0.2s;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--vermelho);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--vermelho);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--vermelho-escuro);
+    }
+
+    /* Hero */
+    .page-hero {
+      background: linear-gradient(135deg, var(--vermelho-escuro), var(--vermelho));
+      color: white;
+      padding: 52px 24px 60px;
+      text-align: center;
+    }
+
+    .page-hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.9rem, 4vw, 2.5rem);
+      margin-bottom: 12px;
+    }
+
+    .page-hero p {
+      opacity: 0.92;
+      max-width: 520px;
+      margin: 0 auto;
+      font-size: 1.05rem;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 24px 60px;
+    }
+
+    /* Filtros */
+    .filters-bar {
+      background: var(--branco);
+      border-radius: var(--raio);
+      box-shadow: var(--sombra);
+      padding: 18px 22px;
+      margin-bottom: 36px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .filter-label {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--cinza-medio);
+      margin-right: 6px;
+    }
+
+    .filter-chip {
+      padding: 7px 15px;
+      border-radius: 100px;
+      background: var(--vermelho-claro);
+      color: var(--vermelho-escuro);
+      font-size: 0.85rem;
+      font-weight: 500;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-chip:hover,
+    .filter-chip.active {
+      background: var(--vermelho);
+      color: white;
+    }
+
+    /* Secção */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 24px;
+    }
+
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: var(--vermelho-escuro);
+    }
+
+    #contador {
+      font-size: 0.9rem;
+      color: var(--cinza-medio);
+    }
+
+    /* ========== CARDS ========== */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+
+    .card {
+      background: white;
+      border-radius: var(--raio);
+      overflow: hidden;
+      box-shadow: var(--sombra);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.12);
+    }
+
+    .card.hidden {
+      display: none;
+    }
+
+    .card-image {
+      width: 100%;
+      height: 300px;
+      background: linear-gradient(135deg, var(--vermelho), var(--vermelho-escuro));
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 3rem;
+      position: relative;
+    }
+
+    #feira-cavalo       { background-image: url(feira.jpeg); }
+    #mercado            { background-image: url(mercado.jpeg); }
+    #mercado-santarem   { background-image: url(mercado-santarem.jpg); }
+    #velharias          { background-image: url(velharias.jpeg); }
+    #santairia          { background-image: url(santairia.jpeg); }
+    #frutosecos         { background-image: url(frutosecos.jpeg); }
+    #antiguidades       { background-image: url(almeiri.jpg); }
+    #docaria            { background-image: url(doces.jpeg); }
+    #velharias1         { background-image: url(antiguidadestomar.jpeg); }
+    #velharias2         { background-image: url(benavente.jpg); }
+    #velharias3         { background-image: url(entroncamento.jpg); }
+    #mercadotomar       { background-image: url(mercadot.jpeg); }
+    #mercadotorres      { background-image: url(mercadonovas.jpeg); }
+    #mercadoalmeirim    { background-image: url(mercadoalmeirim.jpeg); }
+    #mercado-cartaxo    { background-image: url(mercadocartaxo.jpeg); }
+    #mercado-riomaior   { background-image: url(riomaior.jpeg); }
+    #feiraretalhista    { background-image: url(feiraretalhista.jpeg); }
+    #feiratomar         { background-image: url(feiradetomar1.jpeg); }
+    #feiratorresnovas   { background-image: url(feiratorresnovas.jpeg); }
+    #feiradotejo   { background-image: url(feiradotejo.jpeg); }
+    #feiradeoutobro  { background-image: url(feiradeoutobro.jpeg); }
+    #alpiagra { background-image: url(alpiagra.jpg); }
+    #feiracartaxo { background-image: url(cartaxo.jpeg); }
+    #feiradesaopedro { background-image: url(chamusca.jpeg); }
+    #feiraprimavera { background-image: url(constancia.jpeg); }
+    #macao { background-image: url(macao.jpeg); }
+    .card-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(255,255,255,0.95);
+      color: var(--vermelho-escuro);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 100px;
+    }
+
+    .card-body {
+      padding: 20px;
+    }
+
+    .card-body h3 {
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+      color: var(--vermelho-escuro);
+    }
+
+    .card-meta {
+      font-size: 0.875rem;
+      color: var(--cinza-medio);
+      margin-bottom: 12px;
+    }
+
+    .card-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-right: 12px;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      background: var(--vermelho-claro);
+      color: var(--vermelho);
+      padding: 3px 10px;
+      border-radius: 100px;
+      font-weight: 500;
+    }
+
+    /* Mensagem sem resultados */
+    .sem-resultados {
+      display: none;
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--cinza-medio);
+      font-size: 1rem;
+      grid-column: 1 / -1;
+    }
+
+    .sem-resultados.visible {
+      display: block;
+    }
+
+    /* CTA */
+    .cta {
+      background: linear-gradient(135deg, var(--vermelho-escuro), var(--vermelho));
+      border-radius: var(--raio);
+      padding: 48px 36px;
+      text-align: center;
+      color: white;
+    }
+
+    .cta h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem;
+      margin-bottom: 12px;
+    }
+
+    .cta p {
+      opacity: 0.9;
+      max-width: 460px;
+      margin: 0 auto 24px;
+    }
+
+    .cta .btn {
+      background: white;
+      color: var(--vermelho-escuro);
+    }
+
+    .cta .btn:hover {
+      background: var(--vermelho-claro);
+    }
+
+    /* ========== RODAPÉ ========== */
+    footer {
+      background: var(--vermelho-escuro);
+      color: rgba(255,255,255,0.85);
+      padding: 60px 24px 30px;
+      margin-top: 80px;
+    }
+
+    .footer-grid {
+      max-width: 1200px;
+      margin: 0 auto 48px;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+    }
+
+    .footer-brand .logo {
+      color: white;
+      margin-bottom: 16px;
+    }
+
+    .footer-brand p {
+      font-size: 0.9rem;
+      opacity: 0.8;
+      max-width: 280px;
+      line-height: 1.7;
+    }
+
+    .footer-col h4 {
+      color: white;
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col li {
+      margin-bottom: 10px;
+    }
+
+    .footer-col a {
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+
+    .footer-col a:hover {
+      opacity: 1;
+    }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,0.15);
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      opacity: 0.7;
+    }
+
+    @media (max-width: 900px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 700px) {
+      nav ul { display: none; }
+      .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+      .cards-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-bottom {
+        flex-direction: column;
+        gap: 8px;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <div class="logo-icon"></div>
+        <p>Ribatejano Raiz</p>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="feiras.html" class="active">Mercados</a></li>
+          <li><a href="mapas.html">Mapa</a></li>
+          <li><a href="#">Calendário</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <h1>Mercados e Feiras</h1>
+    <p>Todos os mercados municipais, feiras semanais e eventos do Distrito de Santarém num só lugar.</p>
+  </section>
+
+  <div class="container">
+
+    <!-- Filtros -->
+    <div class="filters-bar">
+      <span class="filter-label">Filtrar:</span>
+      <button class="filter-chip active" data-filter="todos">Todos</button>
+      <button class="filter-chip" data-filter="mercado">Mercados</button>
+      <button class="filter-chip" data-filter="semanal">Feiras semanais</button>
+      <button class="filter-chip" data-filter="anual">Feiras anuais</button>
+      <button class="filter-chip" data-filter="velharias">Velharias</button>
+    </div>
+
+    <div class="section-header">
+      <h2>Todos os mercados e feiras</h2>
+      <span id="contador">19 resultados</span>
+    </div>
+
+    <div class="cards-grid" id="lista-feiras">
+
+      <!-- Mercado Santarém -->
+      <article class="card" data-categoria="mercado">
+        <div class="card-image" id="mercado-santarem">
+          <span class="card-badge">Diário</span>
+        </div>
+        <div class="card-body">
+          <h3>Mercado Municipal de Santarém</h3>
+          <div class="card-meta">
+            <span>📍 Santarém</span>
+            <span>🕐 Terça a Sábado 7h–15h</span>
+          </div>
+          <div class="card-tags">
+            <span class="tag">Frescos</span>
+            <span class="tag">Peixe</span>
+            <span class="tag">Hortofrutícola</span>
+          </div>
+        </div>
+      </article>
+
+            <!-- Feira Primavera -->
+      <article class="card" data-categoria="anual">
+        <div class="card-image" id="feiraprimavera">
+          <span class="card-badge">2 dias</span>
+        </div>
+        <div class="card-body">
+          <h3>Feira Primavera</h3>
+          <div class="card-meta">
+            <span>📍 Constancia</span>
+            <span>🕐 Maio-Sabado e Domingo</span>
+          </div>
+          <div class="card-tags">
+            <span class="tag">Biologiocos</span>
+            <span class="tag">Artesanais</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Feira do tejo -->
+      <article class="card" data-categoria="anual">
+        <div class="card-image" id="feiradotejo">
+          <span class="card-badge">Anual</span>
+        </div>
+        <div class="card-body">
+          <h3>Feira do tejo</h3>
+          <div class="card-meta">
+            <span>📍 Vila nova da barquinha</span>
+            <span>📅 9 a 13 de junho</span>
+          </div>
+          <div class="card-tags">
+            <span class="tag">Tradição</span>
+            <span class="tag">Evento</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Feira de São Pedro e do Chocalho-->
+      <article class="card" data-categoria="anual">
+        <div class="card-image" id="feiradesaopedro">
+          <span class="card-badge">Anual</span>
+        </div>
+        <div class="card-body">
+          <h3>Feira de São Pedro e do Chocalho</h3>
+          <div class="card-meta">
+            <span>📍 Chamusca</span>
+            <span>📅 26 a 28 de junho</span>
+          </div>
+          <div class="card-tags">
+            <span class="tag">Tradição</span>
+            <span class="tag">Evento</span>
+          </div>
+        </div>
+      </article>
+
+       <!-- Feira de alpiarça -->
+      <article class="card" data-categoria="anual">
+        <div class="card-image" id="alpiagra">
+          <span class="card-badge">Anual</span>
+        </div>
+        <div class="card-body">
+          <h3>Alpiagra</h3>
+          <div class="card-meta">
+            <span>📍 Alpiarça</span>
+            <span>📅 22 a 30 de Agosto</span>
+          </div>
+          <div class="card-tags">
+            <span class="tag">Tradição</span>
+            <span class="tag">Evento</span>
+          </div>
+        </div>
+      </article>
+
+         <!-- Feira de outobro -->
+      <article class="card" data-categoria="anual">
+        <div class="card-image" id="feiradeoutobro">
+          <span class="card-badge">Anual</span>
+        </div>
+        <div class="card-body">
+          <h3>Feira do outobro</h3>
+          <div class="card-meta">
+            <span>📍 Alcanena</span>
+            <span>📅 2 a 5 de Outobro</span>
+          </div>
+          <div class="card-tags">
+            <span class="tag">Tradição</span>
+            <span class="tag">Evento</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Feira de Santa Iria -->
+      <article class="card" data-categoria="anual">
+        <div class="card-image" id="santairia">
+          <span class="card-badge">Anual</span>
+        </div>
+        <div class="card-body">
+          <h3>Feira de Santa Iria</h3>
+          <div class="card-meta">
+            <span>📍 Tomar</span>
+            <span>📅 16 a 25 de Outubro</span>
+          </div>
+          <div class="card-tags">
+            <span class="tag">Tradição</span>
+            <span class="tag">Evento</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Frutos Secos -->
+      <article class="card" data-categoria="anual">
+        <div class="card-image" id="frutosecos">
+          <span class="card-badge">Anual</span>
+        </div>
+        <div class="card-body">
+          <h3>Feira Nacional dos Frutos secos</h3>
+          <div class="card-meta">
+            <span>📍 Torres Novas</span>
+            <span>📅 1 a 5 de Outubro</span>
+          </div>
+          <div class="card-tags">
+            <span class="tag">Tradição</span>
+            <span class="tag">Evento</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Doçaria -->
+      <article class="card" data-categoria="anual">
+        <div class="card-image" id="docaria">
+          <span class="card-badge">Anual</span>
+        </div>
+        <div class="card-body">
+          <h3>Feira Nacional de Doçaria Tradicional</h3>
+          <div class="card-meta">
+            <span>📍 Abrantes</span>
+            <span>📅 23 e 25 de Outubro</span>
+          </div>
+          <div class="card-tags">
+            <span class="tag">Tradição</span>
+            <span class="tag">Evento</span>
+          </div>
+        </div>
+      </article>
+
+            <!-- mocao -->
+      <article class="card" data-categoria="anual">
+        <div class="card-image" id="macao">
+          <span class="card-badge">Anual</span>
+        </div>
+        <div class="card-body">
+          <h3>Feira dos Santos </h3>
+          <div class="card-meta">
+            <span>📍 Mação</span>
+            <span>📅  1 de Novembro</span>
+          </div>
+          <div class="card-tags">
+            <span class="tag">Tradição</span>
+            <span class="tag">Evento</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Feira de Todos os Santos cartaxo -->
+      <article class="card" data-categoria="anual">
+        <div class="card-image" id="feiracartaxo">
+          <span class="card-badge">Anual</span>
+        </div>
+        <div class="card-body">
+          <h3>Feira de Todos os Santos cartaxo e Expo Cartaxo</h3>
+          <div class="card-meta">
+            <span>📍 Cartaxo</span>
+            <span>📅 29 de Outubro até 1 de Novembro</span>
+          </div>
+          <div class="card-tags">
+            <span class="tag">Tradição</span>
+            <span class="tag">Evento</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Feira do Cavalo -->
+      <article class="card" data-categoria="anual">
+        <div class="card-image" id="feira-cavalo">
+          <span class="card-badge">Anual</span>
+        </div>
+        <div class="card-body">
+          <h3>Feira do Cavalo da Golegã</h3>
+          <div class="card-meta">
+            <span>📍 Golegã</span>
+            <span>📅 6 a 15 de Novembro</span>
+          </div>
+          <div class="card-tags">
+            <span class="tag">Equinos</span>
+            <span class="tag">Tradição</span>
+            <span class="tag">Nacional</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Antiguidades Almeirim -->
+      <article class="card" data-categoria="anual">
+        <div class="card-image" id="antiguidades">
+          <span class="card-badge">Anual</span>
+        </div>
+        <div class="card-body">
+          <h3>Feira de Antiguidades</h3>
+          <div class="card-meta">
+            <span>📍 Almeirim</span>
+            <span>📅 4 a 6 de Dezembro</span>
+          </div>
+          <div class="card-tags">
+            <span class="tag">Tradição</span>
+            <span class="tag">Evento</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Mercado Abrantes -->
+      <article class="card" data-categoria="mercado">
+        <div class="card-image" id="mercado">
+          <span class="card-badge">Semanal</span>
+        </div>
+        <div class="card-body">
+          <h3>Mercado de Abrantes</h3>
+          <div class="card-meta">
+            <span>📍 Abrantes</span>
+            <span>🕐 Seg–Sáb</span>
+          </div>
+          <div class="card-tags">
+            <span class="tag">Municipal</span>
+            <span class="tag">Frescos</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Velharias Santarém -->
+      <article class="card" data-categoria="velharias">
+        <div class="card-image" id="velharias">
+          <span class="card-badge">Mensal</span>
+        </div>
+        <div class="card-body">
+          <h3>Feira de Velharias de Santarém</h3>
+          <div class="card-meta">
+            <span>📍 Jardim da Liberdade</span>
+            <span>📅 4.º Sábado do mês</span>
+          </div>
+          <div class="card-tags">
+            <span class="tag">Antiguidades</span>
+            <span class="tag">Colecionismo</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Velharias Tomar -->
+      <article class="card" data-categoria="velharias">
+        <div class="card-image" id="velharias1">
+          <span class="card-badge">Mensal</span>
+        </div>
+        <div class="card-body">
+          <h3>Feira de Velharias, Antiguidades e Artesanato</h3>
+          <div class="card-meta">
+            <span>📍 Tomar</span>
+            <span>📅 1.º domingo de cada mês</span>
+          </div>
+          <div class="card-tags">
+            <span class="tag">Antiguidades</span>
+            <span class="tag">Colecionismo</span>
+            <span class="tag">Artesanato</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Velharias Benavente -->
+      <article class="card" data-categoria="velharias">
+        <div class="card-image" id="velharias2">
+          <span class="card-badge">Mensal</span>
+        </div>
+        <div class="card-body">
+          <h3>Feira de Antiguidades, Velharias e Colecionismo</h3>
+          <div class="card-meta">
+            <span>📍 Benavente</span>
+            <span>📅 3.º Sábado de cada mês</span>
+          </div>
+          <div class="card-tags">
+            <span class="tag">Antiguidades</span>
+            <span class="tag">Colecionismo</span>
+            <span class="tag">Artesanato</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Velharias Entroncamento -->
+      <article class="card" data-categoria="velharias">
+        <div class="card-image" id="velharias3">
+          <span class="card-badge">Mensal</span>
+        </div>
+        <div class="card-body">
+          <h3>Feira de Antiguidades e Velharias</h3>
+          <div class="card-meta">
+            <span>📍 Entroncamento</span>
+            <span>📅 Todos os domingos</span>
+          </div>
+          <div class="card-tags">
+            <span class="tag">Antiguidades</span>
+            <span class="tag">Colecionismo</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Mercado Tomar -->
+      <article class="card" data-categoria="mercado">
+        <div class="card-image" id="mercadotomar">
+          <span class="card-badge">Semanal</span>
+        </div>
+        <div class="card-body">
+          <h3>Mercado de Tomar</h3>
+          <div class="card-meta">
+            <span>📍 Tomar</span>
+            <span>🕐 Sex–Sáb</span>
+          </div>
+          <div class="card-tags">
+            <span class="tag">Municipal</span>
+            <span class="tag">Frescos</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Mercado Torres Novas -->
+      <article class="card" data-categoria="mercado">
+        <div class="card-image" id="mercadotorres">
+          <span class="card-badge">Semanal</span>
+        </div>
+        <div class="card-body">
+          <h3>Mercado de Torres Novas</h3>
+          <div class="card-meta">
+            <span>📍 Torres Novas</span>
+            <span>🕐 Terça e Sexta</span>
+          </div>
+          <div class="card-tags">
+            <span class="tag">Municipal</span>
+            <span class="tag">Produtos locais</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Mercado Almeirim -->
+      <article class="card" data-categoria="mercado">
+        <div class="card-image" id="mercadoalmeirim">
+          <span class="card-badge">Semanal</span>
+        </div>
+        <div class="card-body">
+          <h3>Mercado de Almeirim</h3>
+          <div class="card-meta">
+            <span>📍 Almeirim</span>
+            <span>🕐 Quarta e Sábado</span>
+          </div>
+          <div class="card-tags">
+            <span class="tag">Melão</span>
+            <span class="tag">Frescos</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Mercado Cartaxo -->
+      <article class="card" data-categoria="mercado">
+        <div class="card-image" id="mercado-cartaxo">
+          <span class="card-badge">Semanal</span>
+        </div>
+        <div class="card-body">
+          <h3>Mercado do Cartaxo</h3>
+          <div class="card-meta">
+            <span>📍 Cartaxo</span>
+            <span>🕐 Quarta e Sábado</span>
+          </div>
+          <div class="card-tags">
+            <span class="tag">Municipal</span>
+            <span class="tag">Hortofrutícola</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Mercado Rio Maior -->
+      <article class="card" data-categoria="mercado">
+        <div class="card-image" id="mercado-riomaior">
+          <span class="card-badge">Semanal</span>
+        </div>
+        <div class="card-body">
+          <h3>Mercado de Rio Maior</h3>
+          <div class="card-meta">
+            <span>📍 Rio Maior</span>
+            <span>🕐 Segunda e Quinta</span>
+          </div>
+          <div class="card-tags">
+            <span class="tag">Municipal</span>
+            <span class="tag">Frescos</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Feira Retalhista -->
+      <article class="card" data-categoria="semanal">
+        <div class="card-image" id="feiraretalhista">
+          <span class="card-badge">Semanal</span>
+        </div>
+        <div class="card-body">
+          <h3>Feira Retalhista</h3>
+          <div class="card-meta">
+            <span>📍 Abrantes</span>
+            <span>🕐 Segundas-feiras</span>
+          </div>
+          <div class="card-tags">
+            <span class="tag">Retalhista</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Feira Tomar -->
+      <article class="card" data-categoria="semanal">
+        <div class="card-image" id="feiratomar">
+          <span class="card-badge">Semanal</span>
+        </div>
+        <div class="card-body">
+          <h3>Feira de Tomar</h3>
+          <div class="card-meta">
+            <span>📍 Tomar</span>
+            <span>🕐 Sextas-feiras</span>
+          </div>
+          <div class="card-tags">
+            <span class="tag">Vestuário</span>
+            <span class="tag">Ferramentas</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Feira Torres Novas -->
+      <article class="card" data-categoria="semanal">
+        <div class="card-image" id="feiratorresnovas">
+          <span class="card-badge">Semanal</span>
+        </div>
+        <div class="card-body">
+          <h3>Feira de Torres Novas</h3>
+          <div class="card-meta">
+            <span>📍 Torres Novas</span>
+            <span>🕐 Terças-feiras</span>
+          </div>
+          <div class="card-tags">
+            <span class="tag">Vestuário</span>
+            <span class="tag">Ferramentas</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Mensagem quando não há resultados -->
+      <div class="sem-resultados" id="sem-resultados">
+        Nenhuma feira encontrada nesta categoria.
+      </div>
+
+    </div>
+
+    <!-- CTA -->
+    <div class="cta">
+      <h2>Não encontra a feira que procura?</h2>
+      <p>Ajuda a manter a informação completa. Sugira uma nova feira ou corrija horários existentes.</p>
+      <a href="formulario.html" class="btn">Sugerir feira ou correção</a>
+    </div>
+
+  </div>
+
+  <!-- Rodapé -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">
+          <div class="logo-icon"></div>
+          Ribatejano Raiz
+        </div>
+        <p>O ponto de referência para descobrir mercados municipais, feiras semanais e eventos comerciais de todo o Distrito de Santarém.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Explorar</h4>
+        <ul>
+          <li><a href="feiras.html">Todos os mercados</a></li>
+          <li><a href="feiras.html">Feiras anuais</a></li>
+          <li><a href="#">Calendário</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Projeto</h4>
+        <ul>
+          <li><a href="formulario.html">Sugerir feira</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Ribatejano Raiz</span>
+      <span>Projeto independente · Informação de carácter informativo</span>
+    </div>
+  </footer>
+
+  <script>
+    const chips = document.querySelectorAll('.filter-chip');
+    const cards = document.querySelectorAll('.card');
+    const contador = document.getElementById('contador');
+    const semResultados = document.getElementById('sem-resultados');
+
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        chips.forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+
+        const filtro = chip.dataset.filter;
+        let visiveis = 0;
+
+        cards.forEach(card => {
+          const categoria = card.dataset.categoria || '';
+
+          if (filtro === 'todos' || categoria.includes(filtro)) {
+            card.classList.remove('hidden');
+            visiveis++;
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+
+        contador.textContent = visiveis + (visiveis === 1 ? ' resultado' : ' resultados');
+
+        if (visiveis === 0) {
+          semResultados.classList.add('visible');
+        } else {
+          semResultados.classList.remove('visible');
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

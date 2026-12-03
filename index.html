@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ribatejano Raiz | Distrito de Santarém</title>
+  <meta name="keywords" content="mercados Santarém,feiras Santarém,feiras distrito de Santarém,mercados do Ribatejo,feiras do Ribatejo,Ribatejano Raiz">
+  <meta name="author" content="Ribatejano Raiz">
+  <link rel="canonical" href="file:///Users/luishenriques/Desktop/projeto%20global/index.html">
+  <meta name="description" content="Descubra todos os mercados e feiras do Distrito de Santarém. Horários, localizações e calendário atualizado.">
+
+  <!-- Fontes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --vermelho-escuro: #6b1e1e;
+      --vermelho: #9b2c2c;
+      --vermelho-medio: #c0392b;
+      --vermelho-claro: #fdf2f2;
+      --terra: #8b6f47;
+      --creme: #faf7f5;
+      --branco: #ffffff;
+      --cinza: #2d2d2d;
+      --cinza-medio: #555;
+      --sombra: 0 4px 20px rgba(0,0,0,0.08);
+      --raio: 12px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--creme);
+      color: var(--cinza);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* ========== CABEÇALHO ========== */
+    header {
+      background: var(--branco);
+      border-bottom: 1px solid #e8e4e3;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.35rem;
+      color: var(--vermelho-escuro);
+    }
+
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--vermelho);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.2rem;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    nav a {
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: var(--cinza-medio);
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--vermelho);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--vermelho);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--vermelho-escuro);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--vermelho);
+      color: var(--vermelho);
+    }
+
+    .btn-outline:hover {
+      background: var(--vermelho-claro);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--vermelho-escuro);
+    }
+
+    /* ========== HERO ========== */
+    .hero {
+      background: linear-gradient(135deg, var(--vermelho-escuro), var(--vermelho));
+      color: white;
+      padding: 80px 24px 100px;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .hero-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+      justify-items: center;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.9rem, 4vw, 2.5rem);
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      opacity: 0.92;
+      max-width: 560px;
+      margin: 0 auto;
+      font-size: 1.05rem;
+      line-height: 1.6;
+    }
+
+    /* ========== FILTROS ========== */
+    .filters {
+      max-width: 1200px;
+      margin: -40px auto 0;
+      padding: 0 24px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .filter-chip:hover,
+    .filter-chip.active {
+      background: var(--vermelho);
+      color: white;
+    }
+
+    /* ========== CONTEÚDO ========== */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 60px 24px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 32px;
+    }
+
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem;
+      color: var(--vermelho-escuro);
+    }
+
+    .section-header a {
+      color: var(--vermelho);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .section-header a:hover {
+      text-decoration: underline;
+    }
+
+    /* Cards */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: white;
+      border-radius: var(--raio);
+      overflow: hidden;
+      box-shadow: var(--sombra);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.12);
+    }
+
+    .card-image {
+      height: 160px;
+      background: linear-gradient(135deg, var(--vermelho), var(--vermelho-escuro));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 3rem;
+      position: relative;
+      background-size: cover;
+      background-position: center;
+    }
+
+    #feira-cavalo {
+      background-image: url(feira.jpeg);
+      width: 100%;
+      height: 300px;
+    }
+
+    #mercado {
+      background-image: url(mercado.jpeg);
+      width: 100%;
+      height: 300px;
+    }
+
+    #mercado-santarem {
+      background-image: url(mercado-santarem.jpg);
+      width: 100%;
+      height: 300px;
+    }
+
+    #velharias {
+      background-image: url(velharias.jpeg);
+      width: 100%;
+      height: 300px;
+    }
+
+    .card-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(255,255,255,0.95);
+      color: var(--vermelho-escuro);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 100px;
+    }
+
+    .card-body {
+      padding: 20px;
+    }
+
+    .card-body h3 {
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+      color: var(--vermelho-escuro);
+    }
+
+    .card-meta {
+      font-size: 0.875rem;
+      color: var(--cinza-medio);
+      margin-bottom: 12px;
+    }
+
+    .card-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-right: 12px;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      background: var(--vermelho-claro);
+      color: var(--vermelho);
+      padding: 3px 10px;
+      border-radius: 100px;
+      font-weight: 500;
+    }
+
+    /* Mapa */
+    .map-section {
+      background: white;
+      border-radius: var(--raio);
+      overflow: hidden;
+      box-shadow: var(--sombra);
+      margin-top: 60px;
+    }
+
+    .map-header {
+      padding: 24px 28px;
+      border-bottom: 1px solid #e8e4e3;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .map-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--vermelho-escuro);
+    }
+    /* Stats */
+    .stats {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin: 60px 0;
+    }
+
+    .stat-card {
+      background: white;
+      border-radius: var(--raio);
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: var(--sombra);
+      flex: 1 1 240px;
+      max-width: 260px;
+      display: grid;
+      place-items: center;
+    }
+
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: var(--vermelho);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      color: var(--cinza-medio);
+      font-weight: 500;
+    }
+
+    /* CTA */
+    .cta {
+      background: linear-gradient(135deg, var(--vermelho-escuro), var(--vermelho));
+      border-radius: var(--raio);
+      padding: 56px 40px;
+      text-align: center;
+      color: white;
+      margin-top: 40px;
+    }
+
+    .cta h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem;
+      margin-bottom: 12px;
+    }
+
+    .cta p {
+      opacity: 0.9;
+      max-width: 480px;
+      margin: 0 auto 28px;
+    }
+
+    .cta .btn {
+      background: white;
+      color: var(--vermelho-escuro);
+    }
+
+    .cta .btn:hover {
+      background: var(--vermelho-claro);
+    }
+
+    /* ========== RODAPÉ ========== */
+    footer {
+      background: var(--vermelho-escuro);
+      color: rgba(255,255,255,0.85);
+      padding: 60px 24px 30px;
+      margin-top: 80px;
+    }
+
+    .footer-grid {
+      max-width: 1200px;
+      margin: 0 auto 48px;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+    }
+
+    .footer-brand .logo {
+      color: white;
+      margin-bottom: 16px;
+    }
+
+    .footer-brand p {
+      font-size: 0.9rem;
+      opacity: 0.8;
+      max-width: 280px;
+      line-height: 1.7;
+    }
+
+    .footer-col h4 {
+      color: white;
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col li {
+      margin-bottom: 10px;
+    }
+
+    .footer-col a {
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+
+    .footer-col a:hover {
+      opacity: 1;
+    }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,0.15);
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      opacity: 0.7;
+    }
+
+    /* Responsivo */
+    @media (max-width: 900px) {
+      nav ul { display: none; }
+      .mobile-menu-btn { display: block; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .hero { padding: 50px 20px 80px; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-bottom {
+        flex-direction: column;
+        gap: 8px;
+        text-align: center;
+      }
+      .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cabeçalho -->
+  <header>
+    <div class="nav-container">
+      <a href="/" class="logo">
+        <div class="logo-icon"></div>
+        Ribatejano Raiz
+      </a>
+
+      <nav>
+        <ul>
+          <li><a href="feiras.html">Mercados</a></li>
+          <li><a href="mapas.html">Mapa</a></li>
+          <li><a href="#calendario">Calendário</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Venha conhecer tudo ao redor do distrito de Santarém</h1>
+      <p>Aqui podes consultar tudo sobre feiras e mercados ao redor do nosso lindo distrito de Santarém onde aparece, o calendario de horas e locais onde vai decorrer todas as feiras disponiveis.</p>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <!-- Mercados em destaque -->
+    <div class="section-header" id="mercados">
+      <h2>Mercados e feiras em destaque</h2>
+      <a href="feiras.html">Ver todos →</a>
+    </div>
+
+    <div class="cards-grid">
+      <article class="card">
+        <div class="card-image" id="mercado-santarem">
+          <span class="card-badge">Diário</span>
+        </div>
+        <div class="card-body">
+          <h3>Mercado Municipal de Santarém</h3>
+          <div class="card-meta">
+            <span>📍 Santarém</span>
+            <span>🕐 Terça a Sábado 7h–15h</span>
+          </div>
+          <div class="card-tags">
+            <span class="tag">Frescos</span>
+            <span class="tag">Peixe</span>
+            <span class="tag">Hortofrutícola</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-image" id="feira-cavalo">
+          <span class="card-badge">Anual</span>
+        </div>
+        <div class="card-body">
+          <h3>Feira do Cavalo da Golegã</h3>
+          <div class="card-meta">
+            <span>📍 Golegã</span>
+            <span>📅 6 a 15 de Novembro</span>
+          </div>
+          <div class="card-tags">
+            <span class="tag">Equinos</span>
+            <span class="tag">Tradição</span>
+            <span class="tag">Nacional</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-image" id="mercado">
+          <span class="card-badge">Semanal</span>
+        </div>
+        <div class="card-body">
+          <h3>Mercado Municipal de Abrantes</h3>
+          <div class="card-meta">
+            <span>📍 Abrantes</span>
+            <span>🕐 Seg–Sáb</span>
+          </div>
+          <div class="card-tags">
+            <span class="tag">Municipal</span>
+            <span class="tag">Frescos</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-image" id="velharias">
+          <span class="card-badge">Mensal</span>
+        </div>
+        <div class="card-body">
+          <h3>Feira de Velharias de Santarém</h3>
+          <div class="card-meta">
+            <span>📍 Jardim da Liberdade</span>
+            <span>📅 4.º Sábado</span>
+          </div>
+          <div class="card-tags">
+            <span class="tag">Antiguidades</span>
+            <span class="tag">Colecionismo</span>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Mapa -->
+    <div class="map-section" id="mapa">
+      <div class="map-header">
+        <h2>Mapa de Feiras e mercados</h2>
+        <a href="mapas.html" class="btn btn-outline" style="padding: 8px 16px; font-size: 0.85rem;">Abrir mapa completo</a>
+      </div>
+      <div class="map-placeholder"></div>
+    </div>
+
+    <!-- Call to action -->
+    <div class="cta" id="sugerir">
+      <h2>Não encontra a feira que procura?</h2>
+      <p>Ajuda a manter a informação completa. Sugira uma nova feira ou corrija horários existentes.</p>
+      <a href="formulario.html" class="btn">Sugerir feira ou correção</a>
+    </div>
+
+  </main>
+
+  <!-- Rodapé -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">
+          <div class="logo-icon"></div>
+          Ribatejano Raiz
+        </div>
+        <p>O ponto de referência para descobrir mercados municipais, feiras semanais e eventos comerciais de todo o Distrito de Santarém.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Explorar</h4>
+        <ul>
+          <li><a href="feiras.html">Todos os mercados</a></li>
+          <li><a href="feiras.html">Feiras anuais</a></li>
+          <li><a href="#">Calendário</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Projeto</h4>
+        <ul>
+          <li><a href="formulario.html">Sugerir feira</a></li>
+        </ul>
+      </div>
+    </div>
+       <div class="footer-col">
+        <h4>Redes Sociais</h4>
+        <ul>
+          <li><a href="formulario.html">Instagram</a></li>
+        </ul>
+      </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Ribatejano Raiz</span>
+      <span>Projeto independente · Informação de carácter informativo</span>
+    </div>
+  </footer>
+
+</body>
+</html>
